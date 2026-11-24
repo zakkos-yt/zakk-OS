@@ -8,7 +8,6 @@ lightdm
 lightdm-gtk-greeter
 xserver-xorg
 network-manager
-plank
 # Base functions: one app per function
 vlc
 ffmpeg
