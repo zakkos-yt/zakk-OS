@@ -1,0 +1,65 @@
+# zakk-OS GRUB theme
+# Independent from distribution version
+
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#252525"
+
+# Official zakk-OS logo
++ image {
+    left = 55
+    top = 7
+    width = 110
+    height = 110
+    file = "logo.png"
+}
+
+# Distribution name
++ label {
+    left = 165
+    top = 43
+    width = 400
+    height = 55
+    text = "zakk-OS"
+    color = "#FFFFFF"
+}
+
+# Boot menu
++ boot_menu {
+    left = 18%
+    top = 28%
+    width = 64%
+    height = 55%
+
+    item_color = "#D3DAE3"
+    selected_item_color = "#36A9FF"
+
+    item_height = 42
+    item_spacing = 8
+    item_padding = 10
+
+    scrollbar = false
+}
+
+# Countdown
++ label {
+    id = "__timeout__"
+    left = 18%
+    top = 84%
+    width = 64%
+    height = 30
+    align = "center"
+    color = "#AAAAAA"
+    text = "Avvio automatico tra %d secondi"
+}
+
+# Keyboard help
++ label {
+    left = 5%
+    top = 94%
+    width = 90%
+    height = 30
+    align = "center"
+    color = "#999999"
+    text = "Frecce: selezione   |   Invio: avvio   |   E: modifica"
+}
