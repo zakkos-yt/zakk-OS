@@ -1,41 +1,42 @@
 # zakk-OS GRUB theme
-# Independent from distribution version
+# Version independent
 
 title-text: ""
 desktop-image: "background.png"
 desktop-color: "#252525"
 
-# Official zakk-OS logo
+# Official logo - left side
 + image {
-    left = 55
-    top = 7
-    width = 110
-    height = 110
+    left = 17%
+    top = 25%
+    width = 320
+    height = 320
     file = "logo.png"
 }
 
-# Distribution name
+# Distribution name - top banner
 + label {
-    left = 165
-    top = 43
-    width = 400
-    height = 55
-    text = "zakk-OS"
+    left = 8%
+    top = 5%
+    width = 84%
+    height = 40
+    align = "left"
+    text = "zakk-OS GNU/Linux"
     color = "#FFFFFF"
 }
 
-# Boot menu
+# Boot menu - right side
 + boot_menu {
-    left = 18%
-    top = 28%
-    width = 64%
-    height = 55%
+    left = 48%
+    top = 36%
+    width = 43%
+    height = 44%
 
-    item_color = "#D3DAE3"
+    item_color = "#FFFFFF"
     selected_item_color = "#36A9FF"
 
-    item_height = 42
-    item_spacing = 8
+    item_height = 44
+    item_spacing = 12
     item_padding = 10
 
     scrollbar = false
@@ -44,22 +45,22 @@ desktop-color: "#252525"
 # Countdown
 + label {
     id = "__timeout__"
-    left = 18%
-    top = 84%
-    width = 64%
+    left = 48%
+    top = 78%
+    width = 43%
     height = 30
     align = "center"
     color = "#AAAAAA"
-    text = "Avvio automatico tra %d secondi"
+    text = "Avvio tra %d secondi"
 }
 
-# Keyboard help
+# Keyboard shortcuts
 + label {
     left = 5%
     top = 94%
     width = 90%
     height = 30
     align = "center"
-    color = "#999999"
-    text = "Frecce: selezione   |   Invio: avvio   |   E: modifica"
+    color = "#AAAAAA"
+    text = "Frecce: selezione   |   Invio: avvio   |   E: modifica   |   C: console"
 }
