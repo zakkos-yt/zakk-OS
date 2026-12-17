@@ -4,7 +4,7 @@
 
 ## ⚠️ NON È PER TUTTI. VERSIONE SPERIMENTALE. SOLO UEFI.
 
-**Versione: 0.2.4-alpha — Experimental**
+**Versione: 0.3.1-alpha — Experimental**
 
 zakk-OS è una distribuzione Linux sperimentale basata su **Debian 13 Trixie (AMD64)**, con desktop **Cinnamon**.
 
@@ -18,7 +18,7 @@ L'obiettivo è semplice: realizzare una distribuzione funzionale, senza software
 
 ## Screenshot
 
-### Desktop Cinnamon
+### Desktop Cinnamon (versione precedente)
 
 ![Desktop zakk-OS con tema scuro e dock Plank](screenshots/desktop.png)
 
@@ -38,17 +38,16 @@ L'obiettivo è semplice: realizzare una distribuzione funzionale, senza software
 |:--:|:--:|
 | [![MintInstall](screenshots/mintinstall.png)](screenshots/mintinstall.png) | [![Calamares](screenshots/calamares.png)](screenshots/calamares.png) |
 
-*Gli screenshot qui sopra provengono dai test della versione **0.2 Alpha 2** e sono mantenuti come riferimento visivo. Alcuni dettagli dell'interfaccia possono essere differenti nella versione 0.2.4-alpha.*
+*Gli screenshot qui sopra provengono dai test della versione **0.2 Alpha 2** e sono mantenuti come riferimento visivo. La versione 0.3.1-alpha presenta un'interfaccia aggiornata, con pannello Cinnamon inferiore e senza Plank.*
 
-## Caratteristiche di zakk-OS 0.2.4-alpha
+## Caratteristiche di zakk-OS 0.3.1-alpha
 
 ### Sistema e desktop
 
 - Base **Debian 13 Trixie**, architettura **AMD64**.
-- Kernel Linux **7.2.12** da Debian Backports.
+- Kernel Linux **7.3.4** da Debian Backports.
 - Desktop **Cinnamon 6.4**, personalizzato con tema scuro.
-- Dock **Plank**.
-- Barra Cinnamon con finestre raggruppate e indicatori di sistema.
+- Pannello Cinnamon inferiore con menu, applicazioni preferite e finestre raggruppate al centro, indicatori di sistema a destra.
 - **Firefox ESR** come browser preinstallato.
 - **Mousepad** come editor di testo, con schema di colori **Cobalt**.
 - **Nemo** come file manager, con integrazione File Roller per la gestione degli archivi.
@@ -81,7 +80,8 @@ La presenza di firmware e driver non garantisce la compatibilità con ogni dispo
 - Avvio e installazione **esclusivamente UEFI**.
 - Installazione grafica tramite **Calamares**.
 - Configurazione automatica dei repository Debian sul sistema installato.
-- Personalizzazioni grafiche di GRUB e LightDM.
+- GRUB personalizzato con logo zakk-OS e menu grafico.
+- LightDM con schermata di accesso personalizzata.
 
 **BIOS Legacy/CSM non è supportato.**
 
@@ -89,8 +89,8 @@ La presenza di firmware e driver non garantisce la compatibilità con ogni dispo
 
 **ATTENZIONE: VERSIONE ALPHA. EFFETTUARE UN BACKUP PRIMA DELL'INSTALLAZIONE.**
 
-1. Scaricare la **[ISO zakk-OS 0.2.4-alpha](https://zakkos.it/download/zakk-OS_0.2.4-alpha.iso)**.
-2. Scaricare il **[file SHA256](https://zakkos.it/download/zakk-OS_0.2.4-alpha.iso.sha256)**.
+1. Scaricare la **[ISO zakk-OS 0.3.1-alpha](https://zakkos.it/download/zakk-OS_0.3.1-alpha.iso)**.
+2. Scaricare il **[file SHA256](https://zakkos.it/download/zakk-OS_0.3.1-alpha.iso.sha256)**.
 3. Verificare l'integrità dell'immagine ISO.
 4. Preparare una chiavetta USB avviabile.
 5. Avviare il computer in modalità UEFI.
@@ -100,13 +100,13 @@ La presenza di firmware e driver non garantisce la compatibilità con ogni dispo
 Per verificare il checksum su Linux:
 
 ```bash
-sha256sum -c zakk-OS_0.2.4-alpha.iso.sha256
+sha256sum -c zakk-OS_0.3.1-alpha.iso.sha256
 ```
 
 Su Windows, da PowerShell:
 
 ```powershell
-Get-FileHash .\zakk-OS_0.2.4-alpha.iso -Algorithm SHA256
+Get-FileHash .\zakk-OS_0.3.1-alpha.iso -Algorithm SHA256
 ```
 
 Il risultato deve coincidere con il valore contenuto nel file `.sha256`.
@@ -157,6 +157,20 @@ zakk-OS viene sviluppata e verificata principalmente su hardware reale, con part
 
 I risultati si riferiscono esclusivamente all'hardware e alle configurazioni effettivamente provate. Non costituiscono una certificazione di compatibilità generale.
 
+### Test della versione 0.3.1-alpha
+
+**ASUS Sabertooth X79 / Intel Xeon E5-1660 v2 / AMD Radeon RX 580:**
+
+- Avvio Live in modalità UEFI riuscito.
+- Installazione tramite Calamares completata.
+- Kernel Linux 7.3.4 avviato correttamente.
+- GRUB personalizzato visualizzato correttamente.
+- Schermata LightDM personalizzata funzionante.
+- Pannello Cinnamon inferiore e applicazioni preferite correttamente configurati.
+- Accelerazione grafica AMDGPU funzionante.
+
+I test su ulteriori piattaforme hardware sono ancora in corso.
+
 ## Problemi noti e limitazioni
 
 - Questa è una versione **Alpha**: possono verificarsi bug, crash, regressioni e incompatibilità.
@@ -166,7 +180,7 @@ I risultati si riferiscono esclusivamente all'hardware e alle configurazioni eff
 - I driver NVIDIA proprietari o alternativi non sono preinstallati e devono essere configurati separatamente.
 - Il comportamento dei driver esterni durante gli aggiornamenti del kernel, inclusi eventuali moduli DKMS, deve essere verificato caso per caso.
 - Periferiche particolari potrebbero richiedere firmware o configurazioni aggiuntive.
-- Un tentativo di avvio della nuova ISO su portatile Ryzen ha prodotto un kernel panic utilizzando una chiavetta preparata con balenaEtcher. La stessa ISO, scritta con Rufus, è stata avviata e installata correttamente su piattaforma X79. La causa dell'anomalia non è ancora stata determinata e il test della nuova ISO sul Ryzen resta da completare.
+- Durante un test precedente, un tentativo di avvio della ISO su portatile Ryzen ha prodotto un kernel panic utilizzando una chiavetta preparata con balenaEtcher. La stessa ISO, scritta con Rufus, è stata avviata e installata correttamente su piattaforma X79. La causa dell'anomalia non è ancora stata determinata e il test della nuova ISO sul Ryzen resta da completare.
 - La ricostruzione integrale della ISO dal solo repository Git non è ancora completamente automatizzata.
 
 Le segnalazioni di problemi sono benvenute, preferibilmente accompagnate da informazioni sull'hardware, versione del kernel e messaggi di errore.
@@ -225,5 +239,3 @@ zakk-OS è un progetto indipendente, **non affiliato** a Debian, Linux Mint, NVI
 ---
 
 **Nasce per curiosità, cresce grazie alla condivisione e non prende ordini da nessuno.**
-
-**… e non dimenticate che son cazzi vostri.**
